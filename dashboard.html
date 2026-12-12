@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savanna Fresh | Cold-Chain Intelligence</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:#123b55;color:white;padding:26px max(22px,calc((100% - 1120px)/2))}
+header h1{margin:0 0 7px;font-size:25px}header p{margin:0;color:#d7e7ef}
+main{max-width:1120px;margin:24px auto;padding:0 18px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:12px 15px;border-radius:10px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.card,.room,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}
+.kpi-label{color:var(--muted);font-size:13px}.kpi-value{font-size:28px;font-weight:700;margin-top:8px}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0 20px}
+.room-head{display:flex;justify-content:space-between;gap:5px;font-size:14px}
+.room-head span{font-size:10px;font-weight:bold;letter-spacing:.5px}
+.normal .room-head span{color:#15803d}.alert .room-head span{color:#b91c1c}
+.temp{font-size:28px;font-weight:700;margin:15px 0 5px}.room p{font-size:11px;color:var(--muted);margin:0}
+.alert{border-color:#fca5a5;background:#fffafa}
+h2{font-size:18px;margin:0 0 14px}.panel{margin-bottom:18px;overflow:hidden}
+svg{width:100%;height:auto;display:block}.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;padding:8px 0 28px}
+@media(max-width:750px){.rooms{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>Savanna Fresh Foods</h1><p>Real-Time Cold-Chain Intelligence · Simulated prototype</p></header>
+<main>
+<div class="notice"><strong>Demonstration notice:</strong> These are simulated readings, not live sensor data. The 5 °C threshold is an assumption requiring product-specific validation.</div>
+<section class="kpis">
+<div class="card"><div class="kpi-label">Cold rooms monitored</div><div class="kpi-value">5</div></div>
+<div class="card"><div class="kpi-label">Simulated monitoring period</div><div class="kpi-value">2 hours</div></div>
+<div class="card"><div class="kpi-label">Temperature alerts generated</div><div class="kpi-value">2</div></div>
+</section>
+<h2>Cold-room status</h2>
+<section class="rooms">
+        <article class="room normal">
+          <div class="room-head"><strong>B01</strong><span>NORMAL</span></div>
+          <div class="temp">3.5<small> °C</small></div>
+          <p>Latest simulated reading · minute 119</p>
+        </article>
+        <article class="room alert">
+          <div class="room-head"><strong>B02</strong><span>ALERT</span></div>
+          <div class="temp">7.2<small> °C</small></div>
+          <p>Latest simulated reading · minute 119</p>
+        </article>
+        <article class="room normal">
+          <div class="room-head"><strong>B03</strong><span>NORMAL</span></div>
+          <div class="temp">3.8<small> °C</small></div>
+          <p>Latest simulated reading · minute 119</p>
+        </article>
+        <article class="room alert">
+          <div class="room-head"><strong>B04</strong><span>ALERT</span></div>
+          <div class="temp">6.8<small> °C</small></div>
+          <p>Latest simulated reading · minute 119</p>
+        </article>
+        <article class="room normal">
+          <div class="room-head"><strong>B05</strong><span>NORMAL</span></div>
+          <div class="temp">4.1<small> °C</small></div>
+          <p>Latest simulated reading · minute 119</p>
+        </article></section>
+<section class="panel">
+<h2>Temperature trend (sampled every 5 minutes)</h2>
+<svg viewBox="0 0 780 260" role="img" aria-label="Temperature trend chart">
+<line x1="55" y1="45" x2="745" y2="45" stroke="#e2e8f0"/>
+<line x1="55" y1="132" x2="745" y2="132" stroke="#e2e8f0"/>
+<line x1="55" y1="220" x2="745" y2="220" stroke="#94a3b8"/>
+<line x1="55" y1="132" x2="745" y2="132" stroke="#dc2626" stroke-dasharray="6 5"/>
+<text x="8" y="49" font-size="12" fill="#64748b">8 °C</text>
+<text x="8" y="136" font-size="12" fill="#dc2626">5 °C</text>
+<text x="8" y="224" font-size="12" fill="#64748b">2 °C</text>
+<text x="55" y="245" font-size="11" fill="#64748b">0 min</text>
+<text x="390" y="245" font-size="11" fill="#64748b">60 min</text>
+<text x="710" y="245" font-size="11" fill="#64748b">120 min</text>
+<polyline fill="none" stroke="#64748b" stroke-width="3" points="55.0,176.2 84.0,176.2 113.0,176.2 142.0,176.2 171.0,176.2 200.0,176.2 228.9,176.2 257.9,176.2 286.9,176.2 315.9,176.2 344.9,176.2 373.9,176.2 402.9,176.2 431.9,176.2 460.9,176.2 489.9,176.2 518.9,176.2 547.9,176.2 576.8,176.2 605.8,176.2 634.8,176.2 663.8,176.2 692.8,176.2 721.8,176.2"/><polyline fill="none" stroke="#dc2626" stroke-width="3" points="55.0,173.3 84.0,173.3 113.0,173.3 142.0,173.3 171.0,173.3 200.0,173.3 228.9,68.3 257.9,68.3 286.9,68.3 315.9,68.3 344.9,68.3 373.9,68.3 402.9,68.3 431.9,68.3 460.9,68.3 489.9,68.3 518.9,68.3 547.9,68.3 576.8,68.3 605.8,68.3 634.8,68.3 663.8,68.3 692.8,68.3 721.8,68.3"/><polyline fill="none" stroke="#0d9488" stroke-width="3" points="55.0,167.5 84.0,167.5 113.0,167.5 142.0,167.5 171.0,167.5 200.0,167.5 228.9,167.5 257.9,167.5 286.9,167.5 315.9,167.5 344.9,167.5 373.9,167.5 402.9,167.5 431.9,167.5 460.9,167.5 489.9,167.5 518.9,167.5 547.9,167.5 576.8,167.5 605.8,167.5 634.8,167.5 663.8,167.5 692.8,167.5 721.8,167.5"/><polyline fill="none" stroke="#d97706" stroke-width="3" points="55.0,161.7 84.0,161.7 113.0,161.7 142.0,161.7 171.0,161.7 200.0,161.7 228.9,161.7 257.9,161.7 286.9,161.7 315.9,161.7 344.9,161.7 373.9,161.7 402.9,161.7 431.9,161.7 460.9,161.7 489.9,161.7 518.9,80.0 547.9,80.0 576.8,80.0 605.8,80.0 634.8,80.0 663.8,80.0 692.8,80.0 721.8,80.0"/><polyline fill="none" stroke="#7c3aed" stroke-width="3" points="55.0,158.8 84.0,158.8 113.0,158.8 142.0,158.8 171.0,158.8 200.0,158.8 228.9,158.8 257.9,158.8 286.9,158.8 315.9,158.8 344.9,158.8 373.9,158.8 402.9,158.8 431.9,158.8 460.9,158.8 489.9,158.8 518.9,158.8 547.9,158.8 576.8,158.8 605.8,158.8 634.8,158.8 663.8,158.8 692.8,158.8 721.8,158.8"/>
+</svg><div class="legend"><span><i style="background:#64748b"></i>B01</span> <span><i style="background:#dc2626"></i>B02</span> <span><i style="background:#0d9488"></i>B03</span> <span><i style="background:#d97706"></i>B04</span> <span><i style="background:#7c3aed"></i>B05</span></div>
+</section>
+<section class="panel"><h2>Generated alerts</h2>
+<table><thead><tr><th>Room</th><th>Alert time</th><th>Temperature</th><th>Event</th></tr></thead>
+<tbody><tr><td>B02</td><td>Minute 40</td><td>7.2 °C</td><td>B02: temperature remained above 5.0 °C for 10 minutes.</td></tr><tr><td>B04</td><td>Minute 90</td><td>6.8 °C</td><td>B04: temperature remained above 5.0 °C for 10 minutes.</td></tr></tbody></table>
+</section>
+<footer>BIT 2401 Advanced Business Intelligence · Individual Capstone demonstration ·
+Prototype only: physical sensors, message broker, phone notifications and live lakehouse integration are not implemented.</footer>
+</main></body></html>
